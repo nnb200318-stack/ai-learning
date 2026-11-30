@@ -60,7 +60,30 @@ window.App = (function () {
     mount: function () {}
   };
 
+  function tutorURL() {
+    const configured = Store.getLink('customGpt');
+    if (configured) {
+      try {
+        const u = new URL(configured);
+        if (u.protocol === 'https:' && u.hostname === 'chatgpt.com' && u.pathname.startsWith('/g/')) return u.href;
+      } catch (e) {}
+    }
+    return window.ALH_CONFIG.fallbackLinks.customGpt;
+  }
+  function wireTutorLinks(scope) {
+    scope.querySelectorAll('a[href="#tutor"]').forEach(function (a) {
+      a.href = tutorURL();
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.dataset.tutorDirect = 'true';
+      a.title = 'Mở gia sư AI trên ChatGPT (thẻ mới)';
+    });
+  }
   function render(isRerender, cb) {
+    if (location.hash === '#tutor') {
+      location.replace(tutorURL());
+      return;
+    }
     const r = parse();
     const page = window.Pages[r.name];
     if (current && current.unmount) { try { current.unmount(); } catch (e) {} }
@@ -80,6 +103,7 @@ window.App = (function () {
     document.title = (page.title && r.name !== 'dashboard' ? page.title + ' · ' : '') + 'Marketing Learning Hub';
     markNav(r.name === 'lesson' ? 'library' : r.name);
     updateHeader();
+    wireTutorLinks(document);
     if (isRerender) window.scrollTo(0, scrollY);
     else {
       window.scrollTo(0, 0);
@@ -107,6 +131,7 @@ window.App = (function () {
         return '<li><a class="nav-link" href="#' + i[1] + '" data-page="' + i[0] + '" title="' + i[3] + '">' + ic(i[2]) + '<span class="nav-label">' + i[3] + '</span>' + badge + '</a></li>';
       }).join('') + '</ul></div>';
     }).join('');
+    wireTutorLinks($('nav'));
   }
 
   function go(hash) {
@@ -192,6 +217,7 @@ window.App = (function () {
     }).join('') : '<p class="sr-empty">Không tìm thấy kết quả cho “' + esc(q) + '”</p>';
     box.hidden = false; input.setAttribute('aria-expanded', 'true');
     input.setAttribute('aria-activedescendant', sel > -1 ? 'sr-0' : '');
+    wireTutorLinks(box);
     U.refreshIcons();
   }
   function closeSearch() {
@@ -305,6 +331,15 @@ window.App = (function () {
       if (open) input.focus(); else closeSearch();
     });
     document.addEventListener('click', function (e) {
+      const tutorLink = e.target.closest('a[data-tutor-direct]');
+      if (tutorLink) {
+        closeDrawer(false);
+        if (tutorURL() === window.ALH_CONFIG.fallbackLinks.customGpt) {
+          U.copy(window.ALH_CONFIG.tutorWelcome).then(function (ok) {
+            if (ok) U.toast('Nếu ChatGPT chưa hiện hướng dẫn, dán câu lệnh đã sao chép (Ctrl+V).', 'success');
+          }).catch(function () {});
+        }
+      }
       if (!e.target.closest('#search') && !e.target.closest('#searchToggle')) { $('searchResults').hidden = true; input.setAttribute('aria-expanded', 'false'); }
     });
 
