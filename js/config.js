@@ -38,7 +38,15 @@ window.ALH_CONFIG = {
     chatpdf: 'https://www.chatpdf.com/',
     scispace: 'https://scispace.com/',
     perplexity: 'https://www.perplexity.ai/',
-    chatgpt: 'https://chatgpt.com/'
+    chatgpt: 'https://chatgpt.com/',
+    trends: "https://trends.google.com/trends/",
+    keywordplanner: "https://support.google.com/google-ads/answer/7337243",
+    analytics: "https://support.google.com/analytics/answer/6367342?hl=vi",
+    metalibrary: "https://business.facebook.com/ads/library",
+    skillshop: "https://skillshop.withgoogle.com/",
+    metablueprint: "https://business.facebook.com/business/learn?locale=en_GB",
+    hubspot: "https://academy.hubspot.com/",
+    canva: "https://www.canva.com/collection/marketing/"
   },
 
   course: {

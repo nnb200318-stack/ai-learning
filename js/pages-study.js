@@ -41,7 +41,7 @@ window.Pages = window.Pages || {};
       return U.pageHead('Gia sư AI – AI Tutor', 'Trợ lý học tập chuyên môn Marketing, chạy trên ChatGPT.',
           chatBtn(gpt), 'ChatGPT') +
         (gpt ? U.notice('info', 'Website <strong>không nhúng chatbot</strong>. Khi bấm “Trò chuyện với gia sư AI”, câu lệnh bạn soạn sẽ được <strong>sao chép</strong> và gia sư AI trên ChatGPT mở ra ở thẻ mới – bạn chỉ cần dán (Ctrl+V) và gửi.')
-             : U.notice('warn', '<strong>Chưa cấu hình đường dẫn gia sư AI trên ChatGPT.</strong> Thêm đường dẫn trong <a href="#preferences">Cài đặt giao diện → Liên kết</a> hoặc tệp <code>js/config.js</code>. Trong lúc chờ, bạn vẫn có thể soạn câu lệnh và mở bằng ChatGPT thông thường.')) +
+             : U.notice('warn', '<strong>Chưa có gia sư Custom GPT riêng cho môn Marketing.</strong> Thêm đường dẫn trong <a href="#preferences">Cài đặt giao diện → Liên kết</a> hoặc tệp <code>js/config.js</code>. Bạn vẫn có thể soạn câu lệnh Marketing và mở bằng ChatGPT thông thường qua nút bên dưới.')) +
         '<div class="tutor-layout">' +
           '<section class="card tutor-main">' +
             '<div class="tutor-hello"><span class="tutor-avatar" aria-hidden="true">' + ic('bot') + '</span><div><h2>Xin chào! Hôm nay bạn cần hỗ trợ gì?</h2><p class="muted">Chọn chế độ học, nhập câu hỏi – website sẽ soạn sẵn câu lệnh tốt cho gia sư AI.</p></div></div>' +

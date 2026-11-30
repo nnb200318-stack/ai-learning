@@ -207,7 +207,7 @@ window.Pages = window.Pages || {};
 
       const projectBtn = projectLink
         ? '<a class="btn btn-primary" href="' + esc(projectLink) + '" target="_blank" rel="noopener noreferrer">' + ic('folder-kanban') + 'Mở Project quản lý môn học' + ic('external-link', 'ext') + '</a>'
-        : '<button class="btn btn-primary" type="button" data-action="not-configured" data-key="ChatGPT Project">' + ic('folder-kanban') + 'Mở Project quản lý môn học</button>';
+        : '<a class="btn btn-primary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">' + ic('folder-kanban') + 'Mở ChatGPT – tạo Project' + ic('external-link','ext') + '</a>';
 
       const wk = U.currentWeek();
       const planRows = D.weeklyPlan.map(function (w) {
@@ -266,10 +266,10 @@ window.Pages = window.Pages || {};
       D.lessons.forEach(function (l) { (l.refs || []).forEach(function (r) { refs.push({ l: l, r: r }); }); });
       const docsHtml =
         '<ul class="doc-list">' +
-          '<li>' + ic('hard-drive') + '<span><strong>Thư mục Google Drive của môn học</strong><small>' + (driveLink ? 'Đã cấu hình' : 'Chưa được cấu hình') + '</small></span>' +
-            (driveLink ? '<a class="btn btn-secondary btn-sm" href="' + esc(driveLink) + '" target="_blank" rel="noopener noreferrer">Mở' + ic('external-link', 'ext') + '</a>' : '<a class="btn btn-ghost btn-sm" href="#preferences">Cấu hình</a>') + '</li>' +
-          '<li>' + ic('sheet') + '<span><strong>Google Sheets quản lý học tập</strong><small>' + (sheetsLink ? 'Đã cấu hình' : 'Chưa được cấu hình') + '</small></span>' +
-            (sheetsLink ? '<a class="btn btn-secondary btn-sm" href="' + esc(sheetsLink) + '" target="_blank" rel="noopener noreferrer">Mở' + ic('external-link', 'ext') + '</a>' : '<a class="btn btn-ghost btn-sm" href="#preferences">Cấu hình</a>') + '</li>' +
+          '<li>' + ic('hard-drive') + '<span><strong>Google Drive – tài liệu môn học</strong><small>' + (driveLink ? 'Đã cấu hình' : 'Mở Drive cá nhân (chưa có thư mục lớp)') + '</small></span>' +
+            '<a class="btn btn-secondary btn-sm" href="' + esc(driveLink || 'https://drive.google.com/') + '" target="_blank" rel="noopener noreferrer">Mở' + ic('external-link', 'ext') + '</a>' + '</li>' +
+          '<li>' + ic('sheet') + '<span><strong>Google Sheets – quản lý học tập</strong><small>' + (sheetsLink ? 'Đã cấu hình' : 'Tạo bảng tính cá nhân') + '</small></span>' +
+            '<a class="btn btn-secondary btn-sm" href="' + esc(sheetsLink || 'https://sheets.google.com/') + '" target="_blank" rel="noopener noreferrer">Mở' + ic('external-link', 'ext') + '</a>' + '</li>' +
           refs.map(function (x) { return '<li>' + ic('link') + '<span><strong>' + esc(x.r.label) + '</strong><small>Nguồn tham khảo · Bài ' + x.l.chapter + '</small></span><a class="btn btn-secondary btn-sm" href="' + esc(x.r.url) + '" target="_blank" rel="noopener noreferrer">Mở' + ic('external-link', 'ext') + '</a></li>'; }).join('') +
           mats.map(function (m) { return '<li>' + ic(m.k === 'video' ? 'video' : 'file-text') + '<span><strong>' + esc(m.l.title) + '</strong><small>' + matLabel[m.k] + '</small></span><a class="btn btn-secondary btn-sm" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">Mở' + ic('external-link', 'ext') + '</a></li>'; }).join('') +
         '</ul>' +
@@ -278,7 +278,7 @@ window.Pages = window.Pages || {};
       const projectName = window.ALH_CONFIG.projectName;
       return U.pageHead('Quản lý môn học', 'Marketing · kết nối với ChatGPT Project của môn học' +
           (projectLink && projectName ? '<br><span class="small muted">Đang liên kết tới Project: <strong>' + esc(projectName) + '</strong></span>' : ''), projectBtn, 'ChatGPT Project') +
-        (projectLink ? '' : U.notice('warn', '<strong>Chưa cấu hình đường dẫn ChatGPT Project.</strong> Thêm đường dẫn trong <a href="#preferences">Cài đặt giao diện → Liên kết</a> hoặc trong tệp <code>js/config.js</code>.')) +
+        (projectLink ? '' : U.notice('warn', '<strong>Chưa có Project Marketing chia sẻ riêng.</strong> Bạn có thể mở ChatGPT để tự tạo Project hoặc thêm liên kết riêng trong <a href="#preferences">Cài đặt giao diện → Liên kết</a> hoặc trong tệp <code>js/config.js</code>.')) +
         U.notice('info', 'Website chỉ mở ChatGPT Project qua đường dẫn. Nhiệm vụ và tiến độ trên trang này <strong>không tự đồng bộ</strong> với ChatGPT Project.') +
 
         '<div class="bento">' +
@@ -461,7 +461,7 @@ window.Pages = window.Pages || {};
       const matList = ['pdf', 'slide', 'video'].filter(function (k) { return l.materials[k]; });
       const mats = matList.length
         ? '<ul class="doc-list">' + matList.map(function (k) {
-            return '<li>' + ic(matLabel[k][0]) + '<span><strong>' + matLabel[k][1] + '</strong><small>Mở trong thẻ mới</small></span><a class="btn btn-secondary btn-sm" href="' + esc(l.materials[k]) + '" target="_blank" rel="noopener noreferrer">Mở' + ic('external-link', 'ext') + '</a></li>';
+            return '<li>' + ic(matLabel[k][0]) + '<span><strong>' + (k === 'pdf' ? 'Giáo trình OpenStax (PDF toàn bộ)' : k === 'slide' ? 'Mẫu slide Marketing (Canva)' : 'Khóa học có video') + '</strong><small>Mở trong thẻ mới</small></span><a class="btn btn-secondary btn-sm" href="' + esc(l.materials[k]) + '" target="_blank" rel="noopener noreferrer">Mở' + ic('external-link', 'ext') + '</a></li>';
           }).join('') + '</ul>'
         : '<p class="muted small">Chưa có PDF, slide hay video chính thức cho bài này. Giảng viên bổ sung đường dẫn thật trong <code>js/data.js</code> (trường <code>materials</code>) hoặc đặt tệp vào thư mục Google Drive của môn học.</p>';
       const cardCount = D.flashcards.filter(function (f) { return f.lesson === l.id; }).length;
@@ -486,7 +486,7 @@ window.Pages = window.Pages || {};
             '<section class="example">' + ic('lightbulb') + '<div><h2>Ví dụ thực tiễn</h2><p>' + esc(l.example) + '</p></div></section>' +
             '<section class="example verify">' + ic('shield-check') + '<div><h2>Kiểm chứng thông tin</h2><p>' + esc(l.verify) + '</p></div></section>' +
             '<section class="prose"><h2>Nguồn tham khảo</h2>' + ((l.refs || []).length
-              ? '<ul class="ref-list">' + l.refs.map(function (r) { return '<li>' + ic('link') + '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.label) + '</a><span class="badge">' + esc(r.lang === 'VI' ? 'Tiếng Việt' : 'Tiếng Anh') + '</span></li>'; }).join('') + '</ul><p class="muted small">Liên kết đến trang chính thức bên ngoài, đã mở kiểm tra ngày 30/11/2026.</p>'
+              ? '<ul class="ref-list">' + l.refs.map(function (r) { return '<li>' + ic('link') + '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.label) + '</a><span class="badge">' + esc(r.lang === 'VI' ? 'Tiếng Việt' : 'Tiếng Anh') + '</span></li>'; }).join('') + '</ul><p class="muted small">Liên kết tới tài liệu và công cụ của các nhà cung cấp bên ngoài. Một số khóa học cần tài khoản.</p>'
               : '<p class="muted small">Chưa có nguồn bên ngoài đã kiểm chứng cho bài này. Dùng nút “Tìm nguồn trên Perplexity” và áp dụng CRAAP để tự đánh giá nguồn.</p>') + '</section>' +
             '<section class="prose"><h2>Câu hỏi ôn tập</h2><p class="muted small">Tự trả lời trước, sau đó mới bấm xem gợi ý đáp án.</p><ol class="qa">' +
               l.questions.map(function (q, i) {

@@ -180,7 +180,7 @@ window.Pages = window.Pages || {};
           '</section>' +
           '<section class="card b-6"><div class="card-head"><h2>' + ic('file-spreadsheet') + 'Ngân hàng câu hỏi mở rộng (Google Forms)</h2></div>' +
             (formsLink ? '<p>Bài kiểm tra 36 câu trên Google Forms, chia theo 8 chủ đề và phần tình huống. Google Forms tự chấm điểm và hiện giải thích sau khi nộp. Kết quả làm trên Google Forms <strong>không</strong> được ghi vào trang Tiến độ của website.</p><a class="btn btn-secondary" href="' + esc(formsLink) + '" target="_blank" rel="noopener noreferrer">' + ic('external-link') + 'Mở Google Forms</a>'
-              : U.empty('link-2', 'Chưa được cấu hình', 'Thêm đường dẫn Google Forms trong trang Cài đặt để mở rộng ngân hàng câu hỏi.', '<a class="btn btn-secondary btn-sm" href="#preferences">Cấu hình liên kết</a>')) +
+              : U.empty('link-2', 'Google Forms – tạo bài kiểm tra', 'Chưa có biểu mẫu Marketing chia sẻ riêng. Bạn có thể tự tạo bài kiểm tra mới bằng Google Forms hoặc làm 36 câu có sẵn trên website.', '<a class="btn btn-secondary btn-sm" href="https://forms.google.com/" target="_blank" rel="noopener noreferrer">Mở Google Forms</a> <a class="btn btn-ghost btn-sm" href="#preferences">Cấu hình liên kết</a>')) +
           '</section>' +
         '</div>';
     },
@@ -286,10 +286,10 @@ window.Pages = window.Pages || {};
   /* TRANG 10: CÔNG CỤ AI                                                */
   /* ================================================================== */
   P.tools = {
-    title: 'Công cụ AI',
+    title: 'Công cụ AI & Marketing',
     render: function () {
       const urls = window.ALH_CONFIG.tools;
-      return U.pageHead('Công cụ AI hỗ trợ học tập', 'Các công cụ được <strong>liên kết sang website chính thức</strong>. Marketing Learning Hub không tích hợp API của các công cụ này và không gửi dữ liệu của bạn cho chúng.', '', 'Công cụ') +
+      return U.pageHead('Công cụ AI và Marketing hỗ trợ học tập', 'Các công cụ được <strong>liên kết sang website chính thức</strong>. Marketing Learning Hub không tích hợp API của các công cụ này và không gửi dữ liệu của bạn cho chúng.', '', 'Công cụ') +
         U.notice('warn', 'Trước khi tải tài liệu lên bất kỳ công cụ nào: xóa thông tin cá nhân, chỉ dùng tài liệu bạn có quyền chia sẻ và đọc điều khoản sử dụng của công cụ.') +
         '<div class="tool-grid">' + D.tools.map(function (t) {
           const canSearch = t.id === 'perplexity' || t.id === 'chatgpt';
@@ -299,7 +299,7 @@ window.Pages = window.Pages || {};
             '<p>' + esc(t.desc) + '</p>' +
             '<h3 class="side-h">Chức năng</h3><ul class="dot-list">' + t.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
             '<h3 class="side-h">Hướng dẫn sử dụng</h3><ol class="steps-list">' + t.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-            '<h3 class="side-h">Câu lệnh mẫu</h3><ul class="prompt-list">' + t.prompts.map(function (p, i) {
+            '<h3 class="side-h">Câu lệnh / bài thực hành mẫu</h3><ul class="prompt-list">' + t.prompts.map(function (p, i) {
               return '<li><p>' + esc(p) + '</p><div class="pl-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="copy" data-t="' + t.id + '" data-i="' + i + '">' + ic('copy') + 'Sao chép</button>' +
                 (canSearch ? '<a class="btn btn-ghost btn-sm" data-action="ask" data-t="' + t.id + '" data-i="' + i + '" target="_blank" rel="noopener noreferrer" href="' + esc(searchBase + encodeURIComponent(p)) + '">' + ic('send') + 'Hỏi ngay</a>' : '') + '</div></li>';
             }).join('') + '</ul>' +
@@ -468,7 +468,7 @@ window.Pages = window.Pages || {};
               '<div><h2>Gửi phản hồi cho nhóm phát triển</h2><p>Biểu mẫu Google Forms gồm 6 tiêu chí chấm từ 1 đến 5 và 2 câu hỏi mở, mất khoảng 2 phút. Biểu mẫu không thu thập email; câu trả lời đến thẳng nhóm phát triển.</p></div>' +
               '<a class="btn btn-primary" href="' + esc(form) + '" target="_blank" rel="noopener noreferrer">' + ic('external-link') + 'Gửi phản hồi qua Google Forms</a>' +
             '</section>'
-          : U.notice('info', 'Phản hồi gửi bằng biểu mẫu này được <strong>lưu trên trình duyệt của bạn</strong> – nhóm phát triển không tự động nhận được. Bạn có thể xuất tệp CSV và gửi cho giảng viên/nhóm phát triển. (Chưa cấu hình Google Forms phản hồi.)')) +
+          : U.notice('info', 'Phản hồi gửi bằng biểu mẫu này được <strong>lưu trên trình duyệt của bạn</strong> – nhóm phát triển không tự động nhận được. Bạn có thể xuất tệp CSV và gửi cho giảng viên/nhóm phát triển. (Chưa có biểu mẫu phản hồi chia sẻ riêng. Nhóm phát triển có thể <a href="https://forms.google.com/" target="_blank" rel="noopener noreferrer">mở Google Forms để tạo biểu mẫu</a>.)')) +
         '<div class="bento">' +
           '<section class="card b-8">' +
             (form ? '<div class="card-head"><h2>' + ic('notebook-pen') + 'Tự đánh giá riêng</h2><span class="badge">Chỉ lưu trên trình duyệt này</span></div><p class="muted small">Dùng phần này nếu bạn muốn ghi lại đánh giá cho riêng mình. Nhóm phát triển <strong>không</strong> nhận được nội dung ở đây; muốn góp ý cho nhóm, hãy dùng nút Google Forms ở trên.</p>' : '') +

@@ -53,7 +53,7 @@ window.ALH_DATA = (function () {
       }
     ],
     "materials": {
-      "pdf": "",
+      "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_Marketing-WEB.pdf",
       "slide": "",
       "video": ""
     },
@@ -61,6 +61,16 @@ window.ALH_DATA = (function () {
       {
         "label": "American Marketing Association – Definitions of Marketing",
         "url": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Quy trình Marketing",
+        "url": "https://openstax.org/books/principles-marketing/pages/1-1-marketing-and-the-marketing-process",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Tổng kết chương 1",
+        "url": "https://openstax.org/books/principles-marketing/pages/1-chapter-summary",
         "lang": "EN"
       }
     ]
@@ -117,7 +127,7 @@ window.ALH_DATA = (function () {
       }
     ],
     "materials": {
-      "pdf": "",
+      "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_Marketing-WEB.pdf",
       "slide": "",
       "video": ""
     },
@@ -125,6 +135,16 @@ window.ALH_DATA = (function () {
       {
         "label": "U.S. Small Business Administration – Market research and competitive analysis",
         "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Quy trình nghiên cứu thị trường",
+        "url": "https://openstax.org/books/principles-marketing/pages/6-3-steps-in-a-successful-marketing-research-plan",
+        "lang": "EN"
+      },
+      {
+        "label": "Google Trends – Dữ liệu xu hướng",
+        "url": "https://trends.google.com/trends/",
         "lang": "EN"
       }
     ]
@@ -181,7 +201,7 @@ window.ALH_DATA = (function () {
       }
     ],
     "materials": {
-      "pdf": "",
+      "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_Marketing-WEB.pdf",
       "slide": "",
       "video": ""
     },
@@ -189,6 +209,16 @@ window.ALH_DATA = (function () {
       {
         "label": "OpenStax – Principles of Marketing",
         "url": "https://openstax.org/details/books/principles-marketing",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Hành vi người tiêu dùng",
+        "url": "https://openstax.org/books/principles-marketing/pages/3-chapter-summary",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Câu hỏi và đáp án chương 3",
+        "url": "https://openstax.org/books/principles-marketing/pages/chapter-3",
         "lang": "EN"
       }
     ]
@@ -245,7 +275,7 @@ window.ALH_DATA = (function () {
       }
     ],
     "materials": {
-      "pdf": "",
+      "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_Marketing-WEB.pdf",
       "slide": "",
       "video": ""
     },
@@ -253,6 +283,16 @@ window.ALH_DATA = (function () {
       {
         "label": "OpenStax – Principles of Marketing",
         "url": "https://openstax.org/details/books/principles-marketing",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Phân khúc, mục tiêu, định vị",
+        "url": "https://openstax.org/books/principles-marketing/pages/5-chapter-summary",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Bài luyện STP",
+        "url": "https://openstax.org/books/principles-marketing/pages/chapter-5",
         "lang": "EN"
       }
     ]
@@ -309,7 +349,7 @@ window.ALH_DATA = (function () {
       }
     ],
     "materials": {
-      "pdf": "",
+      "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_Marketing-WEB.pdf",
       "slide": "",
       "video": ""
     },
@@ -317,6 +357,21 @@ window.ALH_DATA = (function () {
       {
         "label": "OpenStax – Principles of Marketing",
         "url": "https://openstax.org/details/books/principles-marketing",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Marketing Mix",
+        "url": "https://openstax.org/books/principles-marketing/pages/1-chapter-summary",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Chiến lược giá",
+        "url": "https://openstax.org/books/principles-marketing/pages/12-chapter-summary",
+        "lang": "EN"
+      },
+      {
+        "label": "Canva – Mẫu trình bày Marketing",
+        "url": "https://www.canva.com/presentations/templates/marketing/",
         "lang": "EN"
       }
     ]
@@ -373,14 +428,34 @@ window.ALH_DATA = (function () {
       }
     ],
     "materials": {
-      "pdf": "",
+      "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_Marketing-WEB.pdf",
       "slide": "",
-      "video": ""
+      "video": "https://academy.hubspot.com/courses/digital-marketing"
     },
     "refs": [
       {
         "label": "Google Search Central – SEO Starter Guide",
         "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+        "lang": "EN"
+      },
+      {
+        "label": "Google Skillshop – Khóa học Google Ads",
+        "url": "https://skillshop.withgoogle.com/googleads/",
+        "lang": "EN"
+      },
+      {
+        "label": "HubSpot Academy – Khóa Digital Marketing",
+        "url": "https://academy.hubspot.com/courses/digital-marketing",
+        "lang": "EN"
+      },
+      {
+        "label": "Google Ads – Hướng dẫn Keyword Planner",
+        "url": "https://support.google.com/google-ads/answer/7337243",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Digital Marketing",
+        "url": "https://openstax.org/books/principles-marketing/pages/16-chapter-summary",
         "lang": "EN"
       }
     ]
@@ -437,14 +512,29 @@ window.ALH_DATA = (function () {
       }
     ],
     "materials": {
-      "pdf": "",
-      "slide": "",
-      "video": ""
+      "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_Marketing-WEB.pdf",
+      "slide": "https://www.canva.com/presentations/templates/marketing/",
+      "video": "https://academy.hubspot.com/courses/content-marketing"
     },
     "refs": [
       {
         "label": "OpenStax – Principles of Marketing",
         "url": "https://openstax.org/details/books/principles-marketing",
+        "lang": "EN"
+      },
+      {
+        "label": "HubSpot Academy – Khóa Content Marketing",
+        "url": "https://academy.hubspot.com/courses/content-marketing",
+        "lang": "EN"
+      },
+      {
+        "label": "Canva – Bộ mẫu chiến dịch",
+        "url": "https://www.canva.com/collection/marketing/",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Truyền thông tích hợp",
+        "url": "https://openstax.org/books/principles-marketing/pages/13-chapter-summary",
         "lang": "EN"
       }
     ]
@@ -501,7 +591,7 @@ window.ALH_DATA = (function () {
       }
     ],
     "materials": {
-      "pdf": "",
+      "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_Marketing-WEB.pdf",
       "slide": "",
       "video": ""
     },
@@ -509,6 +599,21 @@ window.ALH_DATA = (function () {
       {
         "label": "Google Ads Help – About conversion tracking",
         "url": "https://support.google.com/google-ads/answer/1722022",
+        "lang": "EN"
+      },
+      {
+        "label": "OpenStax – Cấu trúc kế hoạch Marketing",
+        "url": "https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan",
+        "lang": "EN"
+      },
+      {
+        "label": "Google Analytics – Tài khoản thực hành demo",
+        "url": "https://support.google.com/analytics/answer/6367342?hl=vi",
+        "lang": "VI"
+      },
+      {
+        "label": "Meta Blueprint – Học quảng cáo",
+        "url": "https://business.facebook.com/business/learn?locale=en_GB",
         "lang": "EN"
       }
     ]
@@ -1768,6 +1873,174 @@ window.ALH_DATA = (function () {
       "Góp ý kế hoạch Marketing theo SMART và KPI.",
       "Lập lịch nội dung 7 ngày với dữ liệu tôi cung cấp.",
       "Lập kế hoạch ôn Marketing 4 tuần có Pomodoro."
+    ]
+  },
+  {
+    "id": "trends",
+    "name": "Google Trends",
+    "icon": "globe",
+    "color": "cyan",
+    "desc": "Khảo sát mức độ quan tâm tìm kiếm theo thời gian và khu vực.",
+    "features": [
+      "So sánh từ khóa",
+      "Khám phá xu hướng",
+      "Phân tích theo khu vực"
+    ],
+    "steps": [
+      "Mở Google Trends.",
+      "Chọn từ khóa, Việt Nam và khoảng thời gian.",
+      "Đọc chỉ số tương đối 0–100, không coi đó là lượng tìm kiếm tuyệt đối."
+    ],
+    "prompts": [
+      "So sánh cà phê và trà sữa tại Việt Nam trong 12 tháng.",
+      "Tìm xu hướng theo mùa."
+    ]
+  },
+  {
+    "id": "keywordplanner",
+    "name": "Google Keyword Planner",
+    "icon": "file-search",
+    "color": "violet",
+    "desc": "Nghiên cứu từ khóa cho quảng cáo tìm kiếm.",
+    "features": [
+      "Gợi ý từ khóa",
+      "Ước tính lượt tìm kiếm",
+      "Ước tính chi phí"
+    ],
+    "steps": [
+      "Đọc hướng dẫn chính thức.",
+      "Đăng nhập tài khoản Google Ads nếu cần.",
+      "Chọn địa bàn và đánh giá dự báo; không cần chạy quảng cáo để làm bài lý thuyết."
+    ],
+    "prompts": [
+      "Lập nhóm từ khóa cho quán cà phê.",
+      "So sánh ý định tìm kiếm."
+    ]
+  },
+  {
+    "id": "analytics",
+    "name": "Google Analytics 4 – Demo",
+    "icon": "database",
+    "color": "emerald",
+    "desc": "Thực hành đọc báo cáo và phân tích chuyển đổi bằng tài khoản mẫu của Google.",
+    "features": [
+      "Đọc báo cáo",
+      "Phân tích nguồn truy cập",
+      "Xem chuyển đổi"
+    ],
+    "steps": [
+      "Mở trang hướng dẫn demo.",
+      "Đăng nhập Google và chọn tài khoản demo.",
+      "Thực hành đọc báo cáo mà không thay đổi dữ liệu."
+    ],
+    "prompts": [
+      "So sánh nguồn truy cập theo phiên.",
+      "Nhận xét tỷ lệ chuyển đổi theo kênh."
+    ]
+  },
+  {
+    "id": "metalibrary",
+    "name": "Meta Ad Library",
+    "icon": "file-search",
+    "color": "cyan",
+    "desc": "Tra cứu quảng cáo công khai để tham khảo thông điệp và định dạng của đối thủ.",
+    "features": [
+      "Tìm quảng cáo theo thương hiệu",
+      "Xem nội dung sáng tạo",
+      "So sánh thông điệp"
+    ],
+    "steps": [
+      "Chọn quốc gia và loại quảng cáo.",
+      "Tìm tên thương hiệu.",
+      "Ghi nhận nội dung; không suy diễn doanh thu từ quảng cáo."
+    ],
+    "prompts": [
+      "So sánh CTA của hai thương hiệu.",
+      "Phân tích đối tượng hướng đến dựa trên nội dung."
+    ]
+  },
+  {
+    "id": "skillshop",
+    "name": "Google Skillshop",
+    "icon": "graduation-cap",
+    "color": "violet",
+    "desc": "Khóa học chính thức về Google Ads và đo lường.",
+    "features": [
+      "Học quảng cáo",
+      "Luyện kiến thức",
+      "Tìm khóa chứng nhận"
+    ],
+    "steps": [
+      "Mở Skillshop.",
+      "Chọn chủ đề Google Ads.",
+      "Học bài và luyện kiểm tra theo hướng dẫn."
+    ],
+    "prompts": [
+      "Lập ghi chú về quảng cáo tìm kiếm.",
+      "So sánh các mục tiêu chiến dịch."
+    ]
+  },
+  {
+    "id": "metablueprint",
+    "name": "Meta Blueprint",
+    "icon": "graduation-cap",
+    "color": "cyan",
+    "desc": "Học Marketing và quảng cáo trên Facebook, Instagram.",
+    "features": [
+      "Khóa học quảng cáo",
+      "Quản lý chiến dịch",
+      "Đo lường kết quả"
+    ],
+    "steps": [
+      "Mở trang học chính thức.",
+      "Chọn khóa phù hợp trình độ.",
+      "Đọc yêu cầu tài khoản hoặc chứng nhận trước khi tham gia."
+    ],
+    "prompts": [
+      "Lập sơ đồ mục tiêu chiến dịch.",
+      "Tóm tắt cách đánh giá quảng cáo."
+    ]
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot Academy",
+    "icon": "graduation-cap",
+    "color": "emerald",
+    "desc": "Khóa học Digital Marketing, nội dung, SEO và CRM.",
+    "features": [
+      "Học Digital Marketing",
+      "Học Content Marketing",
+      "Tìm khóa chứng nhận"
+    ],
+    "steps": [
+      "Mở Academy.",
+      "Tạo tài khoản nếu cần.",
+      "Chọn khóa Digital Marketing hoặc Content Marketing."
+    ],
+    "prompts": [
+      "Tóm tắt hành trình khách hàng.",
+      "Xây dựng lịch nội dung một tuần."
+    ]
+  },
+  {
+    "id": "canva",
+    "name": "Canva Marketing",
+    "icon": "pen-line",
+    "color": "violet",
+    "desc": "Thiết kế slide, bài đăng, poster và tài liệu chiến dịch bằng mẫu có sẵn.",
+    "features": [
+      "Mẫu chiến dịch",
+      "Mẫu slide",
+      "Mẫu báo cáo"
+    ],
+    "steps": [
+      "Chọn mẫu phù hợp mục tiêu.",
+      "Chỉnh nội dung và nhận diện thương hiệu.",
+      "Kiểm tra quyền sử dụng hình ảnh trước khi xuất."
+    ],
+    "prompts": [
+      "Thiết kế poster khai trương.",
+      "Lập slide trình bày chiến lược 4P."
     ]
   }
 ];
