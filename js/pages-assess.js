@@ -557,12 +557,14 @@ window.Pages = window.Pages || {};
             '</form><p class="muted small">Website không có đăng nhập. Mỗi trình duyệt là một hồ sơ học tập riêng.</p>' +
           '</section>' +
           '<section class="card b-12" id="links"><div class="card-head"><h2>' + ic('link') + 'Liên kết sản phẩm bên ngoài</h2></div>' +
-            '<p class="muted small">Dán đường dẫn bắt đầu bằng <code>https://</code>. Giá trị nhập ở đây được ưu tiên hơn tệp <code>js/config.js</code> và chỉ lưu trên trình duyệt này. Để mọi sinh viên dùng chung, hãy điền vào <code>js/config.js</code> trước khi xuất bản.</p>' +
+            '<p class="muted small">Cả 6 mục đều có link truy cập mặc định. Các link này mở dịch vụ chính thức, không phải Project, thư mục hoặc biểu mẫu riêng của lớp. Dán URL tài nguyên thật để thay thế; giá trị được lưu trên trình duyệt. Để mọi sinh viên dùng chung, cập nhật <code>js/config.js</code>. <a href="https://github.com/nnb200318-stack/ai-learning/blob/main/setup/marketing-google.gs" target="_blank" rel="noopener noreferrer">Bộ thiết lập tự động tạo 4 tài nguyên Google</a> · <a href="https://script.google.com/" target="_blank" rel="noopener noreferrer">Mở Google Apps Script</a>.</p>' +
             '<form data-form="links" class="links-form">' + LINKS.map(function (k) {
               const own = s.links[k[0]] || '', cfg = window.ALH_CONFIG.links[k[0]] || '';
-              const val = own || cfg;
-              return '<div class="link-row"><span class="link-icon">' + ic(k[2]) + '</span><div class="field grow"><label for="ln-' + k[0] + '">' + k[1] + ' ' + (val ? '<span class="badge badge-success">' + ic('check') + (own ? 'Đã cấu hình' : 'Từ config.js') + '</span>' : '<span class="badge badge-warn">Chưa được cấu hình</span>') + '</label>' +
-                '<input id="ln-' + k[0] + '" type="url" class="input" inputmode="url" placeholder="' + esc(cfg || k[3]) + '" value="' + esc(own) + '"' + (cfg && !own ? ' data-cfg="' + esc(cfg) + '"' : '') + '></div>' +
+              const fallback = (window.ALH_CONFIG.fallbackLinks || {})[k[0]] || '';
+              const val = own || cfg || fallback;
+              const linked = Boolean(own || cfg);
+              return '<div class="link-row"><span class="link-icon">' + ic(k[2]) + '</span><div class="field grow"><label for="ln-' + k[0] + '">' + k[1] + ' ' + (linked ? '<span class="badge badge-success">' + ic('check') + (own ? 'Đã cấu hình' : 'Từ config.js') + '</span>' : '<span class="badge">Link mặc định – chưa có tài nguyên riêng</span>') + '</label>' +
+                '<input id="ln-' + k[0] + '" type="url" class="input" inputmode="url" placeholder="' + esc(cfg || fallback || k[3]) + '" value="' + esc(own) + '"' + (cfg && !own ? ' data-cfg="' + esc(cfg) + '"' : '') + '></div>' +
                 (val ? '<a class="btn btn-ghost btn-sm" href="' + esc(val) + '" target="_blank" rel="noopener noreferrer">' + ic('external-link') + 'Mở thử</a>' : '<button class="btn btn-ghost btn-sm" type="button" disabled>' + ic('external-link') + 'Mở thử</button>') + '</div>';
             }).join('') +
               '<div class="btn-row"><button class="btn btn-primary" type="submit">' + ic('save') + 'Lưu liên kết</button></div></form>' +
