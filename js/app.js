@@ -77,7 +77,7 @@ window.App = (function () {
     current = page; currentName = r.name;
     U.refreshIcons();
     try { page.mount(el, r.params, r.query); } catch (err) { console.error(err); }
-    document.title = (page.title && r.name !== 'dashboard' ? page.title + ' · ' : '') + 'AI Learning Hub';
+    document.title = (page.title && r.name !== 'dashboard' ? page.title + ' · ' : '') + 'Marketing Learning Hub';
     markNav(r.name === 'lesson' ? 'library' : r.name);
     updateHeader();
     if (isRerender) window.scrollTo(0, scrollY);
@@ -218,7 +218,7 @@ window.App = (function () {
       $('pomoChipTime').textContent = t + (Pomo.paused() ? ' (dừng)' : '');
       chip.classList.toggle('break', Pomo.mode() !== 'focus');
     }
-    const base = (current && current.title && currentName !== 'dashboard' ? current.title + ' · ' : '') + 'AI Learning Hub';
+    const base = (current && current.title && currentName !== 'dashboard' ? current.title + ' · ' : '') + 'Marketing Learning Hub';
     document.title = Pomo.running() ? Pomo.fmt(Pomo.remaining()) + ' · ' + (Pomo.mode() === 'focus' ? 'Tập trung' : 'Nghỉ') + ' – ' + base : base;
     if (currentName === 'pomodoro' && current.update) current.update();
   }

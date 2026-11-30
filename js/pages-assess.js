@@ -289,7 +289,7 @@ window.Pages = window.Pages || {};
     title: 'Công cụ AI',
     render: function () {
       const urls = window.ALH_CONFIG.tools;
-      return U.pageHead('Công cụ AI hỗ trợ học tập', 'Các công cụ được <strong>liên kết sang website chính thức</strong>. AI Learning Hub không tích hợp API của các công cụ này và không gửi dữ liệu của bạn cho chúng.', '', 'Công cụ') +
+      return U.pageHead('Công cụ AI hỗ trợ học tập', 'Các công cụ được <strong>liên kết sang website chính thức</strong>. Marketing Learning Hub không tích hợp API của các công cụ này và không gửi dữ liệu của bạn cho chúng.', '', 'Công cụ') +
         U.notice('warn', 'Trước khi tải tài liệu lên bất kỳ công cụ nào: xóa thông tin cá nhân, chỉ dùng tài liệu bạn có quyền chia sẻ và đọc điều khoản sử dụng của công cụ.') +
         '<div class="tool-grid">' + D.tools.map(function (t) {
           const canSearch = t.id === 'perplexity' || t.id === 'chatgpt';
@@ -461,7 +461,7 @@ window.Pages = window.Pages || {};
       const avg = {};
       CRITERIA.forEach(function (c) { avg[c[0]] = list.length ? (list.reduce(function (a, f) { return a + f.ratings[c[0]]; }, 0) / list.length).toFixed(1) : null; });
       const scale = ['Rất kém', 'Kém', 'Bình thường', 'Tốt', 'Rất tốt'];
-      return U.pageHead('Phản hồi và góp ý', 'Giúp nhóm phát triển cải thiện AI Learning Hub. Đánh giá từ 1 (rất kém) đến 5 (rất tốt).', '', 'Phản hồi') +
+      return U.pageHead('Phản hồi và góp ý', 'Giúp nhóm phát triển cải thiện Marketing Learning Hub. Đánh giá từ 1 (rất kém) đến 5 (rất tốt).', '', 'Phản hồi') +
         (form
           ? '<section class="card study-bg fb-primary">' +
               '<span class="stat-icon tone-violet">' + ic('send') + '</span>' +

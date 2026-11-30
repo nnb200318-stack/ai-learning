@@ -38,7 +38,7 @@ window.Pages = window.Pages || {};
       if (query.lesson && U.lesson(query.lesson)) tutor.lesson = query.lesson;
       const gpt = Store.getLink('customGpt');
       const recent = Store.get().tutorLog.slice(0, 5);
-      return U.pageHead('Gia sư AI – AI Tutor', 'Trợ lý học tập chuyên môn Công nghệ số, trí tuệ nhân tạo và ứng dụng, chạy trên ChatGPT.',
+      return U.pageHead('Gia sư AI – AI Tutor', 'Trợ lý học tập chuyên môn Marketing, chạy trên ChatGPT.',
           chatBtn(gpt), 'ChatGPT') +
         (gpt ? U.notice('info', 'Website <strong>không nhúng chatbot</strong>. Khi bấm “Trò chuyện với gia sư AI”, câu lệnh bạn soạn sẽ được <strong>sao chép</strong> và gia sư AI trên ChatGPT mở ra ở thẻ mới – bạn chỉ cần dán (Ctrl+V) và gửi.')
              : U.notice('warn', '<strong>Chưa cấu hình đường dẫn gia sư AI trên ChatGPT.</strong> Thêm đường dẫn trong <a href="#preferences">Cài đặt giao diện → Liên kết</a> hoặc tệp <code>js/config.js</code>. Trong lúc chờ, bạn vẫn có thể soạn câu lệnh và mở bằng ChatGPT thông thường.')) +
@@ -239,7 +239,7 @@ window.Pages = window.Pages || {};
             '<p class="muted small center">Phím tắt: <kbd>Space</kbd> bắt đầu / tạm dừng · <kbd>R</kbd> đặt lại</p>' +
             '<div class="pomo-task">' +
               '<div class="field"><label for="pomoLesson">Nội dung môn học của phiên này</label><select id="pomoLesson" class="input">' + lessonOptions(s.pomo.lesson, 'Chưa chọn bài học') + '</select></div>' +
-              '<div class="field"><label for="pomoNote">Ghi chú nhiệm vụ đang thực hiện</label><input id="pomoNote" class="input" maxlength="160" placeholder="Ví dụ: Đọc mục Học máy và học sâu" value="' + esc(s.pomo.note) + '"></div>' +
+              '<div class="field"><label for="pomoNote">Ghi chú nhiệm vụ đang thực hiện</label><input id="pomoNote" class="input" maxlength="160" placeholder="Ví dụ: Đọc mục Chiến lược STP" value="' + esc(s.pomo.note) + '"></div>' +
             '</div>' +
           '</section>' +
           '<aside class="pomo-side">' +

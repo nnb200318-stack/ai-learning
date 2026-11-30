@@ -4,7 +4,7 @@
    giữa các thiết bị. Người dùng có thể xuất/nhập tệp JSON trong trang Cài đặt.
    ========================================================================= */
 window.Store = (function () {
-  const KEY = 'alh-v1';
+  const KEY = 'alh-marketing-v1';
   const INTERVALS = [1, 3, 7, 14, 30]; // mốc ôn tập (ngày)
 
   function defaults() {
@@ -129,7 +129,7 @@ window.Store = (function () {
   function exportJSON() { return JSON.stringify(state, null, 2); }
   function importJSON(text) {
     const parsed = JSON.parse(text);
-    if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) throw new Error('Tệp không đúng định dạng AI Learning Hub.');
+    if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) throw new Error('Tệp không đúng định dạng Marketing Learning Hub.');
     state = merge(defaults(), parsed); save();
   }
   function reset() { state = defaults(); save(); }

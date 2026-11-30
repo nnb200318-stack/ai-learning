@@ -135,14 +135,14 @@ window.Pages = window.Pages || {};
 
       return '' +
         '<header class="page-head greet"><div><p class="eyebrow">' + esc(greetingByTime()) + name + '</p>' +
-        '<h1 tabindex="-1">Chào mừng bạn đến với AI Learning Hub. Hôm nay, bạn muốn học điều gì?</h1></div></header>' +
+        '<h1 tabindex="-1">Chào mừng bạn đến với Marketing Learning Hub. Hôm nay, bạn muốn học điều gì?</h1></div></header>' +
 
         '<section class="hero" aria-labelledby="heroTitle">' +
           '<div class="hero-text">' +
             '<span class="hero-chip">' + ic('graduation-cap') + 'Môn học</span>' +
-            '<h2 id="heroTitle">Công nghệ số, trí tuệ nhân tạo và ứng dụng</h2>' +
+            '<h2 id="heroTitle">Marketing</h2>' +
             '<p>Không gian học tập số dành cho sinh viên: học bài, tập trung với Pomodoro, ghi nhớ bằng Active Recall và Spaced Repetition, rèn tư duy Socratic và dùng AI đúng cách.</p>' +
-            '<p class="hero-motto">Học chủ động – Tư duy sáng tạo – Làm chủ công nghệ</p>' +
+            '<p class="hero-motto">Hiểu thị trường – Thấu hiểu khách hàng – Xây dựng chiến lược</p>' +
           '</div>' + heroArt +
         '</section>' +
 
@@ -276,14 +276,14 @@ window.Pages = window.Pages || {};
         (mats.length ? '' : '<p class="muted small">Chưa có tệp PDF/slide/video nào được gắn vào bài học. Giảng viên bổ sung đường dẫn trong <code>js/data.js</code> (trường <code>materials</code>).</p>');
 
       const projectName = window.ALH_CONFIG.projectName;
-      return U.pageHead('Quản lý môn học', 'Công nghệ số, trí tuệ nhân tạo và ứng dụng · kết nối với ChatGPT Project của môn học' +
+      return U.pageHead('Quản lý môn học', 'Marketing · kết nối với ChatGPT Project của môn học' +
           (projectLink && projectName ? '<br><span class="small muted">Đang liên kết tới Project: <strong>' + esc(projectName) + '</strong></span>' : ''), projectBtn, 'ChatGPT Project') +
         (projectLink ? '' : U.notice('warn', '<strong>Chưa cấu hình đường dẫn ChatGPT Project.</strong> Thêm đường dẫn trong <a href="#preferences">Cài đặt giao diện → Liên kết</a> hoặc trong tệp <code>js/config.js</code>.')) +
         U.notice('info', 'Website chỉ mở ChatGPT Project qua đường dẫn. Nhiệm vụ và tiến độ trên trang này <strong>không tự đồng bộ</strong> với ChatGPT Project.') +
 
         '<div class="bento">' +
           '<section class="card b-7"><div class="card-head"><h2>' + ic('info') + 'Giới thiệu môn học</h2>' + U.refBadge() + '</div>' +
-            '<p>Môn học giúp sinh viên – kể cả sinh viên không chuyên công nghệ thông tin – hiểu nền tảng của công nghệ số, chuyển đổi số và trí tuệ nhân tạo, đồng thời biết sử dụng các công cụ AI một cách hiệu quả, an toàn và có trách nhiệm trong học tập, công việc.</p>' +
+            '<p>Môn học giúp sinh viên hiểu nhu cầu khách hàng, nghiên cứu thị trường, xây dựng chiến lược STP và Marketing Mix, lựa chọn kênh truyền thông, đo lường hiệu quả và sử dụng AI có trách nhiệm.</p>' +
             '<p class="muted small">Nội dung trên website là bộ bài học tham khảo do nhóm xây dựng website biên soạn. Hãy đối chiếu với đề cương chính thức của giảng viên.</p>' +
             ((window.ALH_CONFIG.authors || []).length
               ? '<h3 class="side-h">Sinh viên thực hiện</h3><ul class="authors">' + window.ALH_CONFIG.authors.map(function (a) {
@@ -392,7 +392,7 @@ window.Pages = window.Pages || {};
   P.library = {
     title: 'Bài giảng và tài liệu',
     render: function () {
-      return U.pageHead('Bài giảng và thư viện tài liệu', '8 chủ đề tham khảo của môn Công nghệ số, trí tuệ nhân tạo và ứng dụng. ' + U.refBadge(), '', 'Thư viện') +
+      return U.pageHead('Bài giảng và thư viện tài liệu', '8 chủ đề tham khảo của môn Marketing. ' + U.refBadge(), '', 'Thư viện') +
         '<div class="filters card">' +
           '<div class="field grow"><label for="libQ">Tìm trong thư viện</label><div class="input-icon">' + ic('search') + '<input id="libQ" type="search" class="input" placeholder="Tên bài, thuật ngữ, nội dung…" value="' + esc(lib.q) + '"></div></div>' +
           '<div class="field"><label for="libCh">Chương</label><select id="libCh" class="input"><option value="">Tất cả chương</option>' + D.lessons.map(function (l) { return '<option value="' + l.chapter + '"' + (String(lib.chapter) === String(l.chapter) ? ' selected' : '') + '>Chương ' + l.chapter + '</option>'; }).join('') + '</select></div>' +
