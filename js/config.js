@@ -15,7 +15,7 @@ window.ALH_CONFIG = {
     // Gia sư AI trên ChatGPT: Custom GPT ('https://chatgpt.com/g/g-...') hoặc ChatGPT Project ('https://chatgpt.com/g/g-p-.../project')
     customGpt: '',
     // Thư mục Google Drive chứa tài liệu môn học
-    drive: '',
+    drive: 'https://drive.google.com/drive/folders/1jqo100bmb82Fm9r8mAg9KrAGp1jVOdZt',
     // Google Forms bài kiểm tra mở rộng
     forms: '',
     // Google Sheets quản lý học tập

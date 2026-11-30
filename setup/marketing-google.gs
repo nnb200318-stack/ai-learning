@@ -599,7 +599,7 @@ function setupMarketingHub() {
     "explain": "Không trình bày số liệu chưa xác minh như sự thật."
   }
 ];
-  const folder = DriveApp.createFolder('Marketing Learning Hub – Tài liệu học tập');
+  const folder = DriveApp.getFolderById('1jqo100bmb82Fm9r8mAg9KrAGp1jVOdZt');
   const doc = DocumentApp.create('Marketing Learning Hub – Tài liệu và nguồn tham khảo');
   const body = doc.getBody();
   body.appendParagraph('Marketing Learning Hub').setHeading(DocumentApp.ParagraphHeading.TITLE);
