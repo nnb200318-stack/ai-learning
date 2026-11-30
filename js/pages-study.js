@@ -36,11 +36,11 @@ window.Pages = window.Pages || {};
     title: 'Gia sư AI',
     render: function (params, query) {
       if (query.lesson && U.lesson(query.lesson)) tutor.lesson = query.lesson;
-      const gpt = Store.getLink('customGpt');
+      const gpt = Store.getLink('customGpt') || window.ALH_CONFIG.fallbackLinks.customGpt;
       const recent = Store.get().tutorLog.slice(0, 5);
       return U.pageHead('Gia sư AI – AI Tutor', 'Trợ lý học tập chuyên môn Marketing, chạy trên ChatGPT.',
           chatBtn(gpt), 'ChatGPT') +
-        (gpt ? U.notice('info', 'Website <strong>không nhúng chatbot</strong>. Khi bấm “Trò chuyện với gia sư AI”, câu lệnh bạn soạn sẽ được <strong>sao chép</strong> và gia sư AI trên ChatGPT mở ra ở thẻ mới – bạn chỉ cần dán (Ctrl+V) và gửi.')
+        (gpt ? U.notice('info', 'Bấm “Trò chuyện với gia sư AI” để mở ChatGPT ở thẻ mới. Câu lệnh đã soạn sẽ được điền sẵn khi ChatGPT hỗ trợ; nếu chưa hiện, hãy dán bằng Ctrl+V và gửi.')
              : U.notice('warn', '<strong>Chưa có gia sư Custom GPT riêng cho môn Marketing.</strong> Thêm đường dẫn trong <a href="#preferences">Cài đặt giao diện → Liên kết</a> hoặc tệp <code>js/config.js</code>. Bạn vẫn có thể soạn câu lệnh Marketing và mở bằng ChatGPT thông thường qua nút bên dưới.')) +
         '<div class="tutor-layout">' +
           '<section class="card tutor-main">' +
@@ -77,7 +77,13 @@ window.Pages = window.Pages || {};
     mount: function (root) {
       const pre = root.querySelector('#promptPreview'), input = root.querySelector('#tutorInput');
       const gptLink = root.querySelector('#gptLink');
-      function sync() { pre.textContent = buildPrompt(); gptLink.href = window.ALH_CONFIG.tools.chatgpt + '?q=' + encodeURIComponent(buildPrompt()); }
+      function sync() {
+        pre.textContent = buildPrompt();
+        gptLink.href = window.ALH_CONFIG.tools.chatgpt + '?q=' + encodeURIComponent(buildPrompt());
+        const configured = Store.getLink('customGpt');
+        const defaultLink = tutor.input.trim() ? window.ALH_CONFIG.tools.chatgpt + '?q=' + encodeURIComponent(window.ALH_CONFIG.tutorWelcome + '\n\nYêu cầu học tập hiện tại: ' + buildPrompt()) : window.ALH_CONFIG.fallbackLinks.customGpt;
+        root.querySelectorAll('a[data-action="chat"]').forEach(function (a) { a.href = configured || defaultLink; });
+      }
       sync();
       input.addEventListener('input', function () { tutor.input = input.value; sync(); });
       root.querySelector('#tutorLesson').addEventListener('change', function (e) { tutor.lesson = e.target.value; sync(); });
@@ -123,10 +129,9 @@ window.Pages = window.Pages || {};
         // Liên kết thật (<a target="_blank">): sao chép câu lệnh rồi để trình duyệt mở thẻ mới
         if (a === 'chat') {
           if (b.tagName !== 'A') { App.notConfigured('Gia sư AI trên ChatGPT'); return; }
-          if (!tutor.input.trim()) return;
-          U.copy(buildPrompt());
+          const prompt = tutor.input.trim() ? buildPrompt() : window.ALH_CONFIG.tutorWelcome;
+          U.copy(prompt).then(function(ok) { if (ok) U.toast('Nếu cần, dán câu lệnh vào ChatGPT (Ctrl+V).', 'success'); });
           record();
-          U.toast('Đã sao chép câu lệnh. Dán vào ChatGPT để bắt đầu.', 'success');
         }
         if (a === 'chatgpt') {
           if (needInput()) { e.preventDefault(); return; }
@@ -733,7 +738,7 @@ window.Pages = window.Pages || {};
         if (a === 'to-tutor') {
           const sc = D.socratic.find(function (x) { return x.id === so.id; });
           tutor.mode = 'socratic'; tutor.lesson = sc.lesson; tutor.input = sc.prompt;
-          App.go('#tutor');
+          App.go('#tutor--builder--1');
         }
       });
       root.addEventListener('submit', function (e) {
