@@ -19,7 +19,7 @@ window.ALH_CONFIG = {
     // Google Forms bài kiểm tra mở rộng
     forms: '',
     // Google Sheets quản lý học tập
-    sheets: '',
+    sheets: 'https://docs.google.com/spreadsheets/d/1fu0kQKS21Rimvhx9h3XkyZ7rOoexlkJKAqBMRVIXxTg/edit',
     // Google Forms phản hồi, góp ý (tùy chọn)
     feedbackForm: ''
   },
@@ -29,9 +29,9 @@ window.ALH_CONFIG = {
   "project": "https://chatgpt.com/",
   "customGpt": "https://chatgpt.com/?q=B%E1%BA%A1n%20l%C3%A0%20gia%20s%C6%B0%20Marketing%20cho%20sinh%20vi%C3%AAn.%20Gi%E1%BA%A3i%20th%C3%ADch%20theo%20v%C3%AD%20d%E1%BB%A5%20th%E1%BB%B1c%20t%E1%BA%BF%2C%20h%E1%BB%8Fi%20t%E1%BB%ABng%20c%C3%A2u%20%C4%91%E1%BB%83%20ki%E1%BB%83m%20tra%20hi%E1%BB%83u%20bi%E1%BA%BFt%2C%20kh%C3%B4ng%20b%E1%BB%8Ba%20ngu%E1%BB%93n.%20H%C3%A3y%20h%E1%BB%8Fi%20t%C3%B4i%20mu%E1%BB%91n%20h%E1%BB%8Dc%20ch%E1%BB%A7%20%C4%91%E1%BB%81%20n%C3%A0o%20trong%208%20b%C3%A0i%20Marketing%20Learning%20Hub.",
   "drive": "https://drive.google.com/",
-  "forms": "https://forms.google.com/",
+  "forms": "https://nnb200318-stack.github.io/ai-learning/#quiz--start--all36",
   "sheets": "https://sheets.google.com/",
-  "feedbackForm": "https://forms.google.com/"
+  "feedbackForm": "https://nnb200318-stack.github.io/ai-learning/#feedback"
 },
 
   // Sinh viên thực hiện website (hiển thị ở chân trang và trang Quản lý môn học)

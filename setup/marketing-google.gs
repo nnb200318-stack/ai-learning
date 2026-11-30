@@ -611,13 +611,7 @@ function setupMarketingHub() {
   });
   doc.saveAndClose();
   DriveApp.getFileById(doc.getId()).moveTo(folder);
-  const sheet = SpreadsheetApp.create('Marketing Learning Hub – Quản lý học tập');
-  const tab = sheet.getSheets()[0]; tab.setName('Lộ trình');
-  const rows = [['Tuần','Chủ đề','Nhiệm vụ','Trạng thái','Ghi chú']].concat(lessons.map(function(l,i){return [i+1,l.title,'Đọc bài, ôn flashcard, làm trắc nghiệm','Chưa học',''];}),[[9,'Ôn tập tổng hợp','Ôn flashcard và làm bài tổng hợp','Chưa học',''],[10,'Tự đánh giá','Hoàn thiện kế hoạch Marketing','Chưa học','']]);
-  tab.getRange(1,1,rows.length,5).setValues(rows);
-  tab.getRange(1,1,1,5).setFontWeight('bold'); tab.setFrozenRows(1); tab.autoResizeColumns(1,5);
-  tab.getRange(2,4,10,1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Chưa học','Đang học','Hoàn thành'],true).build());
-  DriveApp.getFileById(sheet.getId()).moveTo(folder);
+  const sheet = SpreadsheetApp.openById('1fu0kQKS21Rimvhx9h3XkyZ7rOoexlkJKAqBMRVIXxTg');
   const quiz = FormApp.create('Marketing Learning Hub – Bài kiểm tra 36 câu');
   quiz.setDescription('Bài kiểm tra tham khảo gồm 36 câu, mỗi câu 1 điểm.').setIsQuiz(true).setCollectEmail(false);
   questions.forEach(function(q,i){

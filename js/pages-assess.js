@@ -15,6 +15,7 @@ window.Pages = window.Pages || {};
     });
     sets.tf = { id: 'tf', title: 'Câu hỏi Đúng / Sai', qs: D.questions.filter(function (q) { return q.type === 'tf'; }) };
     sets['case'] = { id: 'case', title: 'Bài tập tình huống', qs: D.questions.filter(function (q) { return q.group === 'case'; }) };
+    sets.all36 = { id: 'all36', title: 'Bài kiểm tra Marketing – 36 câu', minutes: 45, qs: D.questions.slice() };
     sets.final = { id: 'final', title: 'Bài kiểm tra tổng hợp', random: 15, minutes: 20, qs: D.questions.slice() };
     return sets;
   }
@@ -178,9 +179,9 @@ window.Pages = window.Pages || {};
           '<section class="card b-6"><div class="card-head"><h2>' + ic('history') + 'Lịch sử làm bài</h2></div>' +
             (hist.length ? '<ul class="set-list">' + hist.map(function (a) { return '<li><span><strong>' + esc(a.title) + '</strong><small>' + U.fmtDateTime(a.t) + ' · ' + fmtSec(a.durationSec) + '</small></span><span class="badge ' + (a.pct >= 80 ? 'badge-success' : a.pct < 50 ? 'badge-danger' : 'badge-warn') + '">' + a.score + '/' + a.total + '</span></li>'; }).join('') + '</ul>' : U.empty('history', 'Chưa có lần làm bài nào', 'Kết quả sẽ được lưu tại đây và trong trang Tiến độ.')) +
           '</section>' +
-          '<section class="card b-6"><div class="card-head"><h2>' + ic('file-spreadsheet') + 'Ngân hàng câu hỏi mở rộng (Google Forms)</h2></div>' +
+          '<section class="card b-6"><div class="card-head"><h2>' + ic('file-spreadsheet') + 'Bài kiểm tra đầy đủ – 36 câu</h2></div>' +
             (formsLink ? '<p>Bài kiểm tra 36 câu trên Google Forms, chia theo 8 chủ đề và phần tình huống. Google Forms tự chấm điểm và hiện giải thích sau khi nộp. Kết quả làm trên Google Forms <strong>không</strong> được ghi vào trang Tiến độ của website.</p><a class="btn btn-secondary" href="' + esc(formsLink) + '" target="_blank" rel="noopener noreferrer">' + ic('external-link') + 'Mở Google Forms</a>'
-              : U.empty('link-2', 'Google Forms – tạo bài kiểm tra', 'Chưa có biểu mẫu Marketing chia sẻ riêng. Bạn có thể tự tạo bài kiểm tra mới bằng Google Forms hoặc làm 36 câu có sẵn trên website.', '<a class="btn btn-secondary btn-sm" href="https://forms.google.com/" target="_blank" rel="noopener noreferrer">Mở Google Forms</a> <a class="btn btn-ghost btn-sm" href="#preferences">Cấu hình liên kết</a>')) +
+              : '<p>Làm đủ 36 câu Marketing thuộc 8 chủ đề và tình huống. Bài làm được chấm tự động, có giải thích đáp án và lưu tiến độ trên trình duyệt. Đây là bài kiểm tra nội bộ, chưa phải Google Forms.</p><a class="btn btn-primary" href="#quiz--start--all36">' + ic('clipboard-check') + 'Làm bài 36 câu</a>') +
           '</section>' +
         '</div>';
     },
@@ -468,7 +469,7 @@ window.Pages = window.Pages || {};
               '<div><h2>Gửi phản hồi cho nhóm phát triển</h2><p>Biểu mẫu Google Forms gồm 6 tiêu chí chấm từ 1 đến 5 và 2 câu hỏi mở, mất khoảng 2 phút. Biểu mẫu không thu thập email; câu trả lời đến thẳng nhóm phát triển.</p></div>' +
               '<a class="btn btn-primary" href="' + esc(form) + '" target="_blank" rel="noopener noreferrer">' + ic('external-link') + 'Gửi phản hồi qua Google Forms</a>' +
             '</section>'
-          : U.notice('info', 'Phản hồi gửi bằng biểu mẫu này được <strong>lưu trên trình duyệt của bạn</strong> – nhóm phát triển không tự động nhận được. Bạn có thể xuất tệp CSV và gửi cho giảng viên/nhóm phát triển. (Chưa có biểu mẫu phản hồi chia sẻ riêng. Nhóm phát triển có thể <a href="https://forms.google.com/" target="_blank" rel="noopener noreferrer">mở Google Forms để tạo biểu mẫu</a>.)')) +
+          : U.notice('info', 'Phản hồi gửi bằng biểu mẫu này được <strong>lưu trên trình duyệt của bạn</strong> – nhóm phát triển không tự động nhận được. Bạn có thể xuất tệp CSV và gửi cho giảng viên/nhóm phát triển. (Đây là biểu mẫu phản hồi Marketing trên website, chưa phải Google Forms.)')) +
         '<div class="bento">' +
           '<section class="card b-8">' +
             (form ? '<div class="card-head"><h2>' + ic('notebook-pen') + 'Tự đánh giá riêng</h2><span class="badge">Chỉ lưu trên trình duyệt này</span></div><p class="muted small">Dùng phần này nếu bạn muốn ghi lại đánh giá cho riêng mình. Nhóm phát triển <strong>không</strong> nhận được nội dung ở đây; muốn góp ý cho nhóm, hãy dùng nút Google Forms ở trên.</p>' : '') +
@@ -557,13 +558,14 @@ window.Pages = window.Pages || {};
             '</form><p class="muted small">Website không có đăng nhập. Mỗi trình duyệt là một hồ sơ học tập riêng.</p>' +
           '</section>' +
           '<section class="card b-12" id="links"><div class="card-head"><h2>' + ic('link') + 'Liên kết sản phẩm bên ngoài</h2></div>' +
-            '<p class="muted small">Cả 6 mục đều có link truy cập mặc định. Các link này mở dịch vụ chính thức, không phải Project, thư mục hoặc biểu mẫu riêng của lớp. Dán URL tài nguyên thật để thay thế; giá trị được lưu trên trình duyệt. Để mọi sinh viên dùng chung, cập nhật <code>js/config.js</code>. <a href="https://github.com/nnb200318-stack/ai-learning/blob/main/setup/marketing-google.gs" target="_blank" rel="noopener noreferrer">Bộ thiết lập tự động tạo 4 tài nguyên Google</a> · <a href="https://script.google.com/" target="_blank" rel="noopener noreferrer">Mở Google Apps Script</a>.</p>' +
+            '<p class="muted small">Google Drive và Google Sheets đã có tài nguyên Marketing riêng. Bài kiểm tra 36 câu và phản hồi có thể dùng ngay trên website; đây chưa phải Google Forms trực tuyến. Dán URL tài nguyên thật để thay thế; giá trị được lưu trên trình duyệt. Để mọi sinh viên dùng chung, cập nhật <code>js/config.js</code>. <a href="https://github.com/nnb200318-stack/ai-learning/blob/main/setup/marketing-google.gs" target="_blank" rel="noopener noreferrer">Bộ thiết lập tự động tạo 4 tài nguyên Google</a> · <a href="https://script.google.com/" target="_blank" rel="noopener noreferrer">Mở Google Apps Script</a>.</p>' +
             '<form data-form="links" class="links-form">' + LINKS.map(function (k) {
               const own = s.links[k[0]] || '', cfg = window.ALH_CONFIG.links[k[0]] || '';
               const fallback = (window.ALH_CONFIG.fallbackLinks || {})[k[0]] || '';
               const val = own || cfg || fallback;
               const linked = Boolean(own || cfg);
-              return '<div class="link-row"><span class="link-icon">' + ic(k[2]) + '</span><div class="field grow"><label for="ln-' + k[0] + '">' + k[1] + ' ' + (linked ? '<span class="badge badge-success">' + ic('check') + (own ? 'Đã cấu hình' : 'Từ config.js') + '</span>' : '<span class="badge">Link mặc định – chưa có tài nguyên riêng</span>') + '</label>' +
+              const internal = !linked && (k[0] === 'forms' || k[0] === 'feedbackForm');
+              return '<div class="link-row"><span class="link-icon">' + ic(k[2]) + '</span><div class="field grow"><label for="ln-' + k[0] + '">' + k[1] + ' ' + (linked ? '<span class="badge badge-success">' + ic('check') + (own ? 'Đã cấu hình' : 'Từ config.js') + '</span>' : (internal ? '<span class="badge">Dùng ngay trên website</span>' : '<span class="badge">Link mặc định – chưa có tài nguyên riêng</span>')) + '</label>' +
                 '<input id="ln-' + k[0] + '" type="url" class="input" inputmode="url" placeholder="' + esc(cfg || fallback || k[3]) + '" value="' + esc(own) + '"' + (cfg && !own ? ' data-cfg="' + esc(cfg) + '"' : '') + '></div>' +
                 (val ? '<a class="btn btn-ghost btn-sm" href="' + esc(val) + '" target="_blank" rel="noopener noreferrer">' + ic('external-link') + 'Mở thử</a>' : '<button class="btn btn-ghost btn-sm" type="button" disabled>' + ic('external-link') + 'Mở thử</button>') + '</div>';
             }).join('') +
