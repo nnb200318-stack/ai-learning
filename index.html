@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Learning Hub</title>
+  <meta name="description" content="AI Learning Hub – Không gian học tập số và trí tuệ nhân tạo cho môn Công nghệ số, trí tuệ nhân tạo và ứng dụng.">
+  <meta name="theme-color" content="#0F172A">
+  <!-- Ảnh xem trước khi chia sẻ liên kết. Sau khi xuất bản, đổi og:image thành địa chỉ tuyệt đối, ví dụ https://ten-mien-cua-ban/og-image.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Learning Hub">
+  <meta property="og:description" content="Không gian học tập số cho môn Công nghệ số, trí tuệ nhân tạo và ứng dụng: bài giảng, Pomodoro, Active Recall, Spaced Repetition, Socratic và gia sư AI.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C3AED'/%3E%3Cstop offset='1' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 22l7-13 7 13M12 17h8' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    // Áp dụng giao diện sáng/tối trước khi vẽ trang để tránh nhấp nháy.
+    (function () {
+      var pref = 'system';
+      try { var s = JSON.parse(localStorage.getItem('alh-v1') || '{}'); pref = (s.settings && s.settings.theme) || 'system'; } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua, đến nội dung chính</a>
+
+  <div class="app" id="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-top">
+        <a href="#dashboard" class="brand" aria-label="AI Learning Hub – về Tổng quan">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bm)"/><path d="M9 22l7-13 7 13M12 17h8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-text"><strong>AI Learning Hub</strong><small>Học tập số &amp; AI</small></span>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Đóng menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <button class="nav-link collapse-btn" id="collapseBtn" type="button" aria-label="Thu gọn thanh điều hướng" aria-pressed="false">
+          <i data-lucide="panel-left-close"></i><span class="nav-label">Thu gọn</span>
+        </button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+      <header class="header" id="header">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false"><i data-lucide="menu"></i></button>
+        <a href="#dashboard" class="header-logo" aria-label="AI Learning Hub"><span class="brand-mark sm" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="9" fill="url(#bm)"/><path d="M9 22l7-13 7 13M12 17h8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>AI Learning Hub</strong></a>
+
+        <div class="search" id="search" role="search">
+          <i data-lucide="search" class="search-icon"></i>
+          <label for="searchInput" class="sr-only">Tìm kiếm nội dung học tập</label>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Tìm bài học, flashcard, công cụ…  ( / )"
+                 role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+          <div class="search-results" id="searchResults" role="listbox" hidden></div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn search-toggle" id="searchToggle" type="button" aria-label="Tìm kiếm" aria-expanded="false"><i data-lucide="search"></i></button>
+          <a href="#pomodoro" class="pomo-chip" id="pomoChip" hidden aria-label="Đồng hồ Pomodoro đang chạy"><i data-lucide="timer"></i><span id="pomoChipTime">25:00</span></a>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Chuyển giao diện tối"><i data-lucide="moon"></i></button>
+          <a href="#tutor" class="btn btn-primary btn-sm tutor-quick"><i data-lucide="sparkles"></i><span>Gia sư AI</span></a>
+          <a href="#preferences" class="avatar" id="avatar" title="Hồ sơ học tập trên trình duyệt này" aria-label="Hồ sơ học tập và cài đặt"><span id="avatarText">SV</span></a>
+        </div>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+        <div id="view" class="view"></div>
+      </main>
+
+      <footer class="footer">
+        <p>AI Learning Hub · Học chủ động – Tư duy sáng tạo – Làm chủ công nghệ.</p>
+        <p class="footer-authors" id="footerAuthors"></p>
+        <p>Dữ liệu học tập chỉ được lưu trên trình duyệt này (LocalStorage), không tự đồng bộ giữa các thiết bị. Nội dung bài học là tài liệu tham khảo, không phải giáo trình chính thức của trường.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle"></dialog>
+
+  <!-- Thư viện bên ngoài (phiên bản cố định) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Mã nguồn website -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages-learn.js"></script>
+  <script src="js/pages-study.js"></script>
+  <script src="js/pages-assess.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
